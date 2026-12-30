@@ -9,7 +9,7 @@ rm -rf /tmp/* /var/tmp/*
 rm -rf /var/lib/apt/lists/*
 
 # clean up python bytecode
-find / -name *.pyc -delete
-find / -name *__pycache__* -delete
+find / -xdev -type f -name '*.pyc' -delete
+find / -xdev -type d -name '__pycache__' -empty -delete
 
 rm -f /etc/ssh/ssh_host_*
